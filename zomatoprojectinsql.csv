@@ -1,0 +1,83 @@
+create table zomato_resturants(
+restaurant_name varchar(300),
+restaurant_type varchar(150),
+rating numeric(3,1),
+num_of_rating integer,
+avg_cost_two integer,
+online_order varchar(10),
+table_booking varchar(10),
+cuisines_type text,
+area varchar(120),
+local_address text,
+rating_status varchar(50),
+cost_category varchar(50),
+primary_cuisines varchar(100),
+secondary_cuisines varchar(100),
+cuisines_count integer 
+);
+select*from zomato_resturants;
+select count(*) from zomato_resturants ;
+-----Total restaurants aur average rating / cost-----
+select count(*) as resturant,
+round(avg(rating),2)as avg_rate,
+round(avg(avg_cost_two),2)as avg_cost from zomato_resturants;
+
+-----how much top 10 resturant in which area----
+select area, count(*) as count_area from zomato_resturants
+group by area order by count_area  desc limit 10;
+
+----avg rate or count of online order(yes/no)---
+select online_order,count(*) as online,
+round(avg(rating),2) as rate from zomato_resturants
+group by online_order;
+
+---check null value in rating , avg_cost_two-----
+select 
+sum(case when rating is null then 1 else 0 end )as null_rating,
+sum(case when avg_cost_two is null then 1 else 0 end)as nul_avg_cost
+from zomato_resturants;
+----Online Order vs. Table Booking Impact on Rating & Cost-----
+select online_order ,table_booking ,count(*)as new_order,
+round(avg(rating),2)as avg_rating,
+round(avg(avg_cost_two),0)as avg_cost
+from zomato_resturants group by online_order,table_booking order by new_order  desc;
+
+----High-rated (rating > 4.0) restaurants jo online order bhi dete hain----
+select restaurant_name,area,rating,avg_cost_two from zomato_resturants
+where rating > 4.0 and online_order='Yes'
+order by rating desc limit 15;  
+
+----Cost ke hisaab se budget tag banana (CASE WHEN)----
+select restaurant_name,avg_cost_two, case
+when avg_cost_two <=300 then 'low'
+when avg_cost_two <=700 then 'mid-term'
+else 'premium'
+end as price_bucket
+from zomato_resturants limit 20;
+
+----Ranking Areas Within Each Cost Category----
+WITH area_cost_stats AS (
+    SELECT
+        cost_category,
+        area,
+        COUNT(*) AS restaurant_count,
+        ROUND(AVG(rating), 2) AS avg_rating
+    FROM zomato_resturants
+    GROUP BY cost_category, area
+)
+SELECT
+    cost_category,
+    area,
+    restaurant_count,
+    avg_rating,
+    DENSE_RANK() OVER (
+        PARTITION BY cost_category
+        ORDER BY restaurant_count DESC
+    ) AS rank_in_category
+FROM area_cost_stats
+ORDER BY cost_category, rank_in_category
+LIMIT 15;
+
+
+
+
