@@ -15,6 +15,8 @@ A food-delivery aggregator and restaurant strategy team wants to understand loca
 
 ## 4. Dashboard Preview
 ![Zomato Power BI Dashboard](https://github.com/kumaririmjhim/Zomato-Business-Analysis-Excel-SQL-PowerBI/blob/main/Screenshot%20(237).png?raw=true)
+![Zomato Power BI Dashboard](https://github.com/kumaririmjhim/Zomato-Business-Analysis-Excel-SQL-PowerBI/blob/main/Screenshot%20(232).png?raw=true)
+
 
 
 ## 5. Key Business Recommendations
